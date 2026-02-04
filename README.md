@@ -1,6 +1,6 @@
 # Smartphone Filter System
 
-A Java console application that allows users to filter and search through a collection of smartphones based on multiple criteria such as brand, year, and price.
+A Java application that allows users to filter and search through a collection of smartphones based on multiple criteria such as brand, year, and price. Available in both **Console** and **GUI** versions.
 
 ## Features
 
@@ -15,153 +15,134 @@ A Java console application that allows users to filter and search through a coll
 
 ```
 smartphonefilter/
-├── Main.java           # Main application class with filtering logic
-├── Smartphone.class    # Compiled Smartphone class
-├── Main.class          # Compiled Main class
-└── README.md          # Project documentation
+├── Main.java                  # Console application
+├── SmartphoneFilterApp.java   # GUI application (Java Swing)
+├── README.md                  # Project documentation
+└── *.class                    # Compiled class files
 ```
+
+## Requirements
+
+- Java Development Kit (JDK) 8 or higher
+- Command line terminal or IDE with Java support
+
+## Quick Start
+
+### Option 1: GUI Application (Recommended)
+
+The GUI application provides a chat-bot style interface with a results table.
+
+**Compile:**
+```bash
+javac SmartphoneFilterApp.java
+```
+
+**Run:**
+```bash
+java SmartphoneFilterApp
+```
+
+**If Java is not in your PATH (Windows example):**
+```powershell
+& "C:\path\to\jdk\bin\javac.exe" SmartphoneFilterApp.java
+& "C:\path\to\jdk\bin\java.exe" SmartphoneFilterApp
+```
+
+### Option 2: Console Application
+
+The original command-line version.
+
+**Compile:**
+```bash
+javac Main.java
+```
+
+**Run:**
+```bash
+java Main
+```
+
+## GUI Application Guide
+
+The GUI application features:
+- **Chat Panel**: Interactive conversation with the filter assistant
+- **Input Field**: Type your responses (Y/N, brand names, numbers)
+- **Send Button**: Submit your input (or press Enter)
+- **Results Table**: Displays filtered smartphones with Brand, Model, Year, and Price
+
+### Conversation Flow
+
+1. **Welcome**: The assistant greets you
+2. **Show All?** (Y/N): Display all 29 smartphones in the table
+3. **Filter by Brand?** (Y/N): If yes, choose from: apple, google, oneplus, samsung, xiaomi
+4. **Filter by Year?** (Y/N): If yes, enter minimum and maximum year (2020-2026)
+5. **Filter by Price?** (Y/N): If yes, enter minimum and maximum price in RM
+6. **Results**: Filtered phones appear in the table
+7. **Search Again?** (Y/N): Start a new search or exit
+
+## Console Application Guide
+
+1. **Initial Display**: Choose to see all devices
+   ```
+   Show all devices? (Y/N):
+   ```
+
+2. **Brand Filter**: Select from available brands
+   ```
+   Filter by brand? (Y/N):
+   ```
+
+3. **Year Filter**: Enter year range (2020-2026)
+   ```
+   Filter by year? (Y/N):
+   ```
+
+4. **Price Filter**: Enter price range in RM
+   ```
+   Filter by price? (Y/N):
+   ```
+
+5. **View Results**: Matching smartphones are displayed
+
+## Sample Data
+
+The application includes 29 pre-loaded smartphones:
+
+| Brand    | Models                        | Years     |
+|----------|-------------------------------|-----------|
+| Apple    | iPhone 12-18                  | 2020-2026 |
+| Samsung  | Galaxy S20-S26                | 2020-2026 |
+| Google   | Pixel 5-11                    | 2020-2026 |
+| OnePlus  | 8 Pro, 10 Pro, 12, 13 Pro     | 2020-2026 |
+| Xiaomi   | Mi 11, 13 Pro, 14 Ultra       | 2021-2025 |
+
+**Price Range**: RM2,815 - RM5,500
 
 ## Classes
 
 ### Smartphone Class
-Data model representing a smartphone with the following properties:
+Data model with properties:
 - `brand` (String): Manufacturer name
 - `device` (String): Device model name
 - `year` (String): Release year
 - `price` (double): Price in Malaysian Ringgit (RM)
 
-**Location**: [Main.java:4-36](Main.java#L4-L36)
+### SmartphoneFilterApp Class (GUI)
+Java Swing application with:
+- JTextPane for chat messages
+- JTextField for user input
+- JTable for results display
+- ConversationManager for state machine logic
 
-### Main Class
-Contains the application logic and filtering system.
-
-**Key Methods**:
-- `printSmartphones(List<Smartphone> list)`: Displays smartphones in a formatted table - [Main.java:40-50](Main.java#L40-L50)
-- `main(String[] args)`: Entry point with user interaction and filtering logic - [Main.java:52-178](Main.java#L52-L178)
-
-## Requirements
-
-- Java Development Kit (JDK) 11 or higher
-- Command line terminal or IDE with Java support
-
-## Compilation
-
-Compile the Java source file using:
-
-```bash
-javac Main.java
-```
-
-This will generate `Main.class` and `Smartphone.class` files.
-
-## Running the Application
-
-Execute the compiled program:
-
-```bash
-java Main
-```
-
-## Usage
-
-1. **Initial Display**: The application will ask if you want to see all devices
-   ```
-   Show all devices? (Y/N):
-   ```
-
-2. **Brand Filter**: Choose whether to filter by brand
-   ```
-   Filter by brand? (Y/N):
-   ```
-   - If yes, select from available brands: apple, google, oneplus, samsung, xiaomi
-
-3. **Year Filter**: Choose whether to filter by year range
-   ```
-   Filter by year? (Y/N):
-   ```
-   - If yes, enter two years between 2020 and 2026
-
-4. **Price Filter**: Choose whether to filter by price range
-   ```
-   Filter by price? (Y/N):
-   ```
-   - If yes, enter minimum and maximum price in RM
-
-5. **View Results**: The application displays all smartphones matching your criteria
-
-## Example Usage
-
-```
-Smartphone Filter System
-Show all devices? (Y/N):
-Y
-Brand      | Model           | Year   | Price
------------------------------------------------
-Apple      | iPhone 17       | 2025   | RM4000.00
-Apple      | iPhone 12       | 2020   | RM2815.00
-...
-
-Choose filters
-Filter by brand? (Y/N):
-Y
-Choose from list of brands:
-apple
-google
-oneplus
-samsung
-xiaomi
-apple
-
-Filter by year? (Y/N):
-Y
-Enter year range from 2020 to 2026
-Range 1:
-2023
-Range 2:
-2025
-
-Filter by price? (Y/N):
-Y
-Enter price range:
-Minimum RM:
-3000
-Maximum RM:
-4000
-
-Brand: Apple,
-Device: iPhone 15,
-Year: 2023,
-Price: RM3349.0
-...
-```
-
-## Sample Data
-
-The application includes 28 pre-loaded smartphones:
-- **Apple**: iPhone 12-18 (2020-2026)
-- **Samsung**: Galaxy S20-S26 (2020-2026)
-- **Google**: Pixel 5-11 (2020-2026)
-- **OnePlus**: 8 Pro, 10 Pro, 12, 13 Pro (2020-2026)
-- **Xiaomi**: Mi 11, 13 Pro, 14 Ultra (2021-2025)
-
-Price range: RM2815 - RM5500
+### Main Class (Console)
+Command-line application with Scanner-based input.
 
 ## Technical Implementation
 
-- **Java Streams**: Uses functional programming with `stream()`, `filter()`, `map()`, and `distinct()` for data manipulation
-- **Immutable Collections**: Uses `List.of()` for creating immutable lists
-- **String Formatting**: Utilizes `printf()` for aligned table output
-- **User Input**: Scanner class for interactive console input
-
-## Future Enhancements
-
-Potential improvements could include:
-- External data source (JSON/CSV/Database)
-- Additional filter criteria (RAM, storage, screen size)
-- Sorting options (by price, year, brand)
-- Export filtered results
-- GUI interface
-- Data persistence
+- **Java Streams**: Functional filtering with `stream()`, `filter()`, `map()`, `distinct()`
+- **Java Swing**: GUI components for the desktop application
+- **State Machine**: ConversationManager handles guided conversation flow
+- **Custom Renderers**: Table header styling for Windows compatibility
 
 ## License
 
